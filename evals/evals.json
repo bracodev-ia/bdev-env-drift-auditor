@@ -1,0 +1,34 @@
+{
+  "evals": [
+    {
+      "id": "env-drift-missing-key",
+      "prompt": "Code uses process.env.DATABASE_URL but .env.example only has DB_HOST. DATABASE_URL is missing.",
+      "should_trigger": true,
+      "assertions": [
+        "Detects process.env.DATABASE_URL usage in code",
+        "Identifies DATABASE_URL not present in .env.example",
+        "Reports missing key with file path and line number"
+      ]
+    },
+    {
+      "id": "env-drift-unused-key",
+      "prompt": ".env.example has APP_DEBUG=true but this key is never referenced in the codebase.",
+      "should_trigger": true,
+      "assertions": [
+        "Parses .env.example to extract all keys",
+        "Scans codebase for APP_DEBUG references",
+        "Reports unused key that can be pruned"
+      ]
+    },
+    {
+      "id": "env-drift-dynamic-key",
+      "prompt": "Code uses process.env[variableName] where variableName comes from user input.",
+      "should_trigger": true,
+      "assertions": [
+        "Detects dynamic key access pattern",
+        "Warns about impossible-to-validate dynamic lookups",
+        "Suggests hardcoding expected keys"
+      ]
+    }
+  ]
+}

@@ -1,31 +1,70 @@
-# bdev-env-drift-auditor
+![splash](splash.webp)
 
-Skill para agentes de IA que detecta discrepancias entre las variables de entorno usadas en el código y la plantilla `.env.example`.
+<p align="center">
+
+🌐 [English](README.md) | **Español**
+
+![Versión](https://img.shields.io/badge/Versión-0.0.3-informational)
+![Rules](https://img.shields.io/badge/OpenCode-Rules-green)
+
+</p>
+
+Regla de código que asegura que las variables de entorno usadas en código estén declaradas en plantillas `.env.example`.
 
 ## Características
-- Evita estrictamente la lectura de archivos `.env` con credenciales reales.
-- Extrae todas las llamadas a variables de entorno en el código fuente.
-- Señala variables no documentadas u obsoletas.
+
+- Detecta desajustes entre referencias en código y .env.example.
+- Identifica claves faltantes y claves sin usar que pueden eliminarse.
+- Maneja claves dinámicas, valores por defecto condicionales y múltiples formatos de archivos env.
+- Nunca lee archivos .env reales (solo archivos example/template).
 
 ## Estructura del Repositorio
-- `SKILL.md`: Instrucciones principales de la skill.
+
+- `RULE.md`: Instrucciones principales de la regla.
+- `evals/evals.json`: Benchmarks de evaluación.
+- `COMMAND.md`: Definición de comando.
 - `README.md`: Documentación en inglés.
-- `README.es.md`: Documentación en español e inglés.
+- `README.es.md`: Documentación en español.
+- `CONTRIBUTING.md`: Guía de contribuciones.
+- `LICENSE`: Licencia MIT.
+- `splash.webp`: Banner del proyecto.
 
 ## Instalación
+
 ```bash
-mkdir -p .opencode/skills/bdev-env-drift-auditor
-cp SKILL.md .opencode/skills/bdev-env-drift-auditor/SKILL.md
+mkdir -p .opencode/rules/bdev-env-drift-auditor
+cp RULE.md .opencode/rules/bdev-env-drift-auditor/RULE.md
 ```
 
 ## Uso
 
-Ejecútala antes de desplegar o abrir un Pull Request para mantener `.env.example` sincronizado.
+Ejecuta antes de despliegues o PRs para asegurar que `.env.example` esté sincronizado.
+
+```bash
+$bdev:env-drift --path=./src
+```
+
+## Evaluación
+
+Ejecuta los escenarios de evaluación para verificar el comportamiento de la regla:
+
+```bash
+# Verifica cada escenario en evals/evals.json
+```
+
+## Límites y Verificación
+
+- **Nunca leer archivos .env**: Solo leer `.env.example`, `.env.template`
+- **Sin auto-modificación**: Solo reportar drift, nunca agregar claves
+- **Verificación**: Ejecutar antes de cualquier commit, fallar build si se detecta drift
+
+## Casos Extremos
+
+- Claves dinámicas (literales de plantilla en búsquedas de env)
+- Valores por defecto condicionales que ocultan claves faltantes
+- Múltiples formatos de archivos env (.env.example, env.example, .env.schema.json)
+- Patrones de acceso anidados (process.env.DB.HOST)
 
 ## Licencia
 
 Licencia MIT
-
-## English Overview
-
-An AI agent skill that detects mismatches between environment variables referenced in code and `.env.example` templates without touching real secrets. Licensed under MIT.
