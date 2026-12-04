@@ -1,0 +1,16 @@
+{
+  "name": "bdev-env-drift-auditor",
+  "version": "0.0.3",
+  "description": "Detect mismatches between environment variables in code and .env.example",
+  "type": "module",
+  "scripts": {
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix"
+  },
+  "devDependencies": {
+    "oxlint": "^0.18.0"
+  },
+  "keywords": ["opencode", "rule", "env", "drift"],
+  "license": "MIT"
+}

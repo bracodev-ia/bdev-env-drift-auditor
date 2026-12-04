@@ -1,0 +1,13 @@
+{
+  "rules": {
+    "noImplicitAny": "warn",
+    "noUnusedVars": "error",
+    "noUnusedImports": "error",
+    "no-console": "off",
+    "strict": true
+  },
+  "settings": {
+    "targets": ["es2022"],
+    "envs": ["node", "browser"]
+  }
+}
