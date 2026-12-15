@@ -6,6 +6,7 @@
 
 ![Versión](https://img.shields.io/badge/Versión-0.0.3-informational)
 ![Rules](https://img.shields.io/badge/OpenCode-Rules-green)
+[![Licencia: Apache 2.0](https://img.shields.io/badge/Licencia-Apache%202.0-06B6D4.svg)](./LICENSE)
 
 </p>
 
@@ -13,10 +14,10 @@ Regla de código que asegura que las variables de entorno usadas en código est�
 
 ## Características
 
-- Detecta desajustes entre referencias en código y .env.example.
+- Detecta desajustes entre referencias en código y `.env.example`.
 - Identifica claves faltantes y claves sin usar que pueden eliminarse.
 - Maneja claves dinámicas, valores por defecto condicionales y múltiples formatos de archivos env.
-- Nunca lee archivos .env reales (solo archivos example/template).
+- Nunca lee archivos `.env` reales (solo archivos example/template).
 
 ## Estructura del Repositorio
 
@@ -26,7 +27,8 @@ Regla de código que asegura que las variables de entorno usadas en código est�
 - `README.md`: Documentación en inglés.
 - `README.es.md`: Documentación en español.
 - `CONTRIBUTING.md`: Guía de contribuciones.
-- `LICENSE`: Licencia MIT.
+- `LICENSE`: Licencia Apache 2.0.
+- `NOTICE`: Aviso de copyright y atribución.
 - `splash.webp`: Banner del proyecto.
 
 ## Instalación
@@ -54,7 +56,7 @@ Ejecuta los escenarios de evaluación para verificar el comportamiento de la reg
 
 ## Límites y Verificación
 
-- **Nunca leer archivos .env**: Solo leer `.env.example`, `.env.template`
+- **Nunca leer archivos `.env`**: Solo leer `.env.example`, `.env.template`
 - **Sin auto-modificación**: Solo reportar drift, nunca agregar claves
 - **Verificación**: Ejecutar antes de cualquier commit, fallar build si se detecta drift
 
@@ -62,9 +64,17 @@ Ejecuta los escenarios de evaluación para verificar el comportamiento de la reg
 
 - Claves dinámicas (literales de plantilla en búsquedas de env)
 - Valores por defecto condicionales que ocultan claves faltantes
-- Múltiples formatos de archivos env (.env.example, env.example, .env.schema.json)
-- Patrones de acceso anidados (process.env.DB.HOST)
+- Múltiples formatos de archivos env (`.env.example`, `env.example`, `.env.schema.json`)
+- Patrones de acceso anidados (`process.env.DB.HOST`)
+
+## Contribuir
+
+Ver [CONTRIBUTING.md](./CONTRIBUTING.md) para guías.
 
 ## Licencia
 
-Licencia MIT
+Licenciado bajo [Apache License 2.0](./LICENSE). Ver [NOTICE](./NOTICE) para detalles de atribución.
+
+## Autor
+
+**Brayan Rincón** (`bracodev` / `BDEV`) — [braco.dev](https://braco.dev) · `dev@braco.dev`
