@@ -18,7 +18,8 @@ This project follows Semantic Versioning:
 
 ## Guidelines
 
-- Keep core files in English (`RULE.md`, `evals/`, `CONTRIBUTING.md`)
-- Keep `README.md` 100% English, `README.es.md` 100% Spanish
-- Use Conventional Commits: `feat`, `fix`, `chore`, `docs`
-- Do not add code comments
+- Keep core files in English (`RULE.md`, `COMMAND.md`, `evals/`, `CONTRIBUTING.md`)
+- Keep `README.md` 100% English and `README.es.md` 100% Spanish
+- Use Conventional Commits with a leading emoji: `✨ feat:`, `🐛 fix:`, `🔧 chore:`, `📝 docs:`
+- Do not add code comments; use descriptive variable and function names
+- All contributions are licensed under the Apache License, Version 2.0
