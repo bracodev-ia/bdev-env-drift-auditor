@@ -2,15 +2,41 @@
   "name": "bdev-env-drift-auditor",
   "version": "0.0.3",
   "description": "Detect mismatches between environment variables in code and .env.example",
+  "author": {
+    "name": "Brayan Rincón",
+    "email": "dev@braco.dev",
+    "url": "https://braco.dev"
+  },
+  "keywords": [
+    "opencode",
+    "ai-agent",
+    "agent-rule",
+    "env",
+    "dotenv",
+    "drift",
+    "environment-variables",
+    "configuration",
+    "audit",
+    "devops",
+    "bdev"
+  ],
+  "license": "Apache-2.0",
   "type": "module",
   "scripts": {
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix"
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bracodev-ia/bdev-env-drift-auditor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bracodev-ia/bdev-env-drift-auditor/issues",
+    "email": "dev@braco.dev"
+  },
+  "homepage": "https://github.com/bracodev-ia/bdev-env-drift-auditor#readme",
   "devDependencies": {
     "oxlint": "^0.18.0"
-  },
-  "keywords": ["opencode", "rule", "env", "drift"],
-  "license": "MIT"
+  }
 }
