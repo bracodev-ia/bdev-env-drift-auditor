@@ -16,3 +16,16 @@ Thumbs.db
 
 # OpenCode
 .opencode/cache/
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+*.tsbuildinfo
+
+# Environment
+.env
+.env.local
+.env.*.local
