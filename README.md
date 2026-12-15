@@ -1,178 +1,75 @@
-<p align="center">
-  <img src="./splash.webp" alt="Migration Rollback Verifier"/>
-</p>
+![splash](splash.webp)
 
 <p align="center">
-  <a href="#features">Features</a> •
-  <a href="#installation">Install</a> •
-  <a href="#usage">Usage</a> •
-  <a href="#supported-frameworks">Supported</a> •
-  <a href="#verification-rules">Rules</a> •
-  <a href="#guardrails--verification">Guardrails</a> •
-  <a href="#contributing">Contribute</a> •
-  <a href="#license">License</a>
-</p>
-
-
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-06B6D4.svg)](./LICENSE)
-[![opencode](https://img.shields.io/badge/opencode-validated-green)](./BADGES.md)
-[![codex](https://img.shields.io/badge/codex-validated-green)](./BADGES.md)
-[![claude](https://img.shields.io/badge/claude-validated-green)](./BADGES.md)
-[![copilot](https://img.shields.io/badge/copilot-validated-green)](./BADGES.md)
-[![gemini](https://img.shields.io/badge/gemini-validated-green)](./BADGES.md)
-[![cursor](https://img.shields.io/badge/cursor-validated-green)](./BADGES.md)
-[![claw](https://img.shields.io/badge/claw-validated-green)](./BADGES.md)
-[![hermes](https://img.shields.io/badge/hermes-validated-green)](./BADGES.md)
-[![generic](https://img.shields.io/badge/generic-validated-green)](./BADGES.md)
-[![aider](https://img.shields.io/badge/aider-validated-green)](./BADGES.md)
-
-*An AI agent skill that checks database migrations for valid rollback paths and destructive schema operations.*
 
 🌐 **English** | [Español](README.es.md)
 
+![Version](https://img.shields.io/badge/Version-0.0.3-informational)
+![Rules](https://img.shields.io/badge/OpenCode-Rules-green)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-06B6D4.svg)](./LICENSE)
+
+</p>
+
+Coding rule that ensures environment variables used in code are declared in `.env.example` templates.
 
 ## Features
 
-- Verifies symmetry between `up()` and `down()` migration blocks
-- Warns about destructive drops and missing column defaults
-- Supports Laravel, Knex, Prisma, TypeORM, Alembic, Sequelize, Flyway and Django migrations
-- Detects migration framework automatically from the file content
-- Resolves external rollback scripts for Prisma and Flyway
-- Provides suggestions for safer alternatives
-- Modular and extensible architecture
+- Detects mismatches between code references and `.env.example`.
+- Identifies missing keys and unused keys that can be pruned.
+- Handles dynamic keys, conditional defaults, and multiple env file formats.
+- Never reads live `.env` files (only example/template files).
 
 ## Repository Structure
 
-```text
-src/
-├── index.ts                      # Main entry point
-├── models/
-│   ├── migration.ts             # Domain models and types
-│   └── parser.ts                # Parser interfaces
-├── parsers/
-│   └── migration-parsers.ts     # Framework-specific parsers
-└── analyzer/
-    └── migration-analyzer.ts    # Rollback verification logic
-```
+- `RULE.md`: Core rule instructions.
+- `evals/evals.json`: Evaluation benchmarks.
+- `COMMAND.md`: Command definition.
+- `README.md`: English documentation.
+- `README.es.md`: Spanish documentation.
+- `CONTRIBUTING.md`: Contribution guidelines.
+- `LICENSE`: Apache License 2.0.
+- `NOTICE`: Copyright and attribution notice.
+- `splash.webp`: Project banner.
 
 ## Installation
 
 ```bash
-pnpm install
+mkdir -p .opencode/rules/bdev-env-drift-auditor
+cp RULE.md .opencode/rules/bdev-env-drift-auditor/RULE.md
 ```
 
 ## Usage
 
-### CLI
+Run before deployments or pull requests to ensure `.env.example` stays synchronized.
 
 ```bash
-pnpm dlx bdev-migration-rollback-verifier <path> [--strict] [--json] [--verbose]
+$bdev:env-drift --path=./src
 ```
-
-| Option            | Description                        |
-| ----------------- | ---------------------------------- |
-| `--strict`, `-s`  | Treat warnings as errors           |
-| `--json`, `-j`    | Print results as JSON              |
-| `--verbose`, `-v` | Print error codes and stack traces |
-| `--help`, `-h`    | Show the help text                 |
-| `--version`, `-V` | Show the version                   |
-
-Exit codes: `0` valid, `1` errors found (or warnings with `--strict`), `5` invalid input.
-
-### API
-
-```typescript
-import { createVerifier, verifyMigrations } from './src/index';
-
-const verifier = createVerifier();
-const result = verifier.verifyFile('./migrations/2024_01_01_create_users.php');
-
-console.log(result.isValid);
-console.log(result.issues);
-```
-
-### Verify Directory
-
-```typescript
-import { verifyMigrations } from './src/index';
-
-const results = verifyMigrations('./database/migrations');
-
-results.forEach(result => {
-    console.log(`${result.file.fileName}: ${result.isValid ? 'OK' : 'FAILED'}`);
-    result.issues.forEach(issue => {
-        console.log(`  [${issue.severity}] ${issue.code}: ${issue.message}`);
-    });
-});
-```
-
-## Supported Frameworks
-
-- **Laravel** (.php)
-- **Knex** (.js, .ts)
-- **Prisma** (.sql)
-- **TypeORM** (.ts)
-- **Alembic** (.py)
-- **Sequelize** (.js, .ts)
-- **Flyway** (.sql)
-- **Django** (.py)
-
-## Verification Rules
-
-### Errors
-
-- Missing rollback operation in `down()` for `up()` operations
-
-### Warnings
-
-- Destructive operations: DROP TABLE, DROP COLUMN
-- Columns without defaults that are NOT NULL
-- `NO_NATIVE_ROLLBACK`: the framework has no rollback mechanism and no rollback script was found (Prisma expects `down.sql` or `rollback.sql`, Flyway expects `U<version>__*.sql`)
-
-### Info
-
-- Migration framework detected
-- Total operations count
-
-## Roadmap
-
-See [ROADMAP.md](./ROADMAP.md) for planned features and improvements.
 
 ## Evaluation
 
-See [evals/evals.json](./evals/evals.json) for benchmark scenarios.
+Run eval scenarios to verify rule behavior:
+
+```bash
+# Verify each scenario in evals/evals.json passes
+```
 
 ## Guardrails & Verification
 
-### Hard Boundaries
+- **Never read `.env` files**: Only read `.env.example`, `.env.template`
+- **No auto-modification**: Only report drift, never add keys
+- **Verification**: Run before any commit, fail build if drift detected
 
-- **Never modify or delete migration files** — tool only reads and reports
-- **Never attempt database connections** — static analysis only
-- **Never read `.env` or secret files** — parse migration source code only
-- **Never assume migration will run in production** — verify locally first
-- **Never ignore warnings** — treat as potential deploy blockers
+## Edge Cases
 
-### Pass/Fail Conditions
-
-- **Pass**: Exit code `0` AND `isValid: true` for all files, no errors
-- **Fail**: Exit code `1` if any error found, or warnings with `--strict` flag
-
-### Examples
-
-```bash
-# Verify single migration
-pnpm dlx bdev-migration-rollback-verifier ./migrations/2024_01_01_create_users.php
-
-# Verify entire directory
-pnpm dlx bdev-migration-rollback-verifier ./database/migrations
-
-# Strict mode (fail on warnings)
-pnpm dlx bdev-migration-rollback-verifier ./migrations --strict
-```
+- Dynamic keys (template literals in env lookups)
+- Conditional defaults that mask missing keys
+- Multiple env file formats (`.env.example`, `env.example`, `.env.schema.json`)
+- Nested access patterns (`process.env.DB.HOST`)
 
 ## Contributing
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md).
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for guidelines.
 
 ## License
 
